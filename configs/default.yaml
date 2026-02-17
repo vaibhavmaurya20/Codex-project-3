@@ -1,0 +1,40 @@
+system:
+  name: AEGIS-Ω
+  version: 3.0.0
+  priority_order:
+    - Safety
+    - Correctness
+    - Coordination
+    - Autonomy
+    - Speed
+runtime:
+  continuous: true
+  interval_seconds: 2
+  retry_backoff_enabled: true
+autonomy:
+  planner_enabled: true
+  parallel_workers: 16
+  requires_authorization_for_sensitive: true
+llm_mesh:
+  parallel_enabled: true
+  consensus_engine: weighted_consensus
+  providers:
+    - name: openai_compatible
+      role: architect
+    - name: anthropic_compatible
+      role: coding
+    - name: google_compatible
+      role: critic
+    - name: openai_compatible
+      role: security
+    - name: local
+      role: fast
+execution:
+  virtual_linux_environment: true
+  isolation:
+    - docker
+    - microvm
+    - qemu
+  snapshot_before_run: true
+  host_execution_allowed: false
+  network_egress_default: false
