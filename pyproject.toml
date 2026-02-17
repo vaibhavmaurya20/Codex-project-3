@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-omega"
+version = "3.0.0"
+description = "AEGIS-Ω v3.0 autonomous multi-agent engineering platform"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+aegis-omega = "aegis_omega.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aegis_omega*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
